@@ -7,6 +7,13 @@
     box-sizing: border-box;
 }
 
+@font-face {
+    font-family: 'digital';
+    src: url('tools/DigitalFont.woff') format('woff');
+    font-weight: normal; 
+    font-style: normal;  
+}
+
 main {
     display: flex;
     justify-content: center;
@@ -18,32 +25,38 @@ main {
 }
 
 .display {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
     width: 480px;
     height: 80px;
     overflow-x: auto;
     overflow-y: hidden;
-    scrollbar-width: none; /* Firefox */ 
-    user-select: none; 
-    -webkit-user-select: none; /* Safari */
-    -ms-user-select: none; /* IE/Edge */
+    scrollbar-width: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
     padding-right: 5px;
     background-color: rgb(147, 147, 147);
-}
-
-.display::-webkit-scrollbar {
-    display: none; /* Chrome, Edge, Safari */
-}
-
-.display p {
-    width: 100%;  
+  
+    /* Suavizado en iOS para scroll táctil  / Conocimiento de la Web (Repasar luego) */
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+  }
+  .display.active { cursor: grabbing; }
+  
+  .display::-webkit-scrollbar { display: none; }
+  
+  .display p {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    min-width: max-content;
     height: 80px;
     font-size: 4rem;
+    font-family: 'digital', sans-serif;
     white-space: nowrap;
     text-align: right;
-}
+    padding-right: 8px; 
+  }
+  
 
 .buttons {
     display: flex;

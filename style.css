@@ -14,14 +14,75 @@
     font-style: normal;  
 }
 
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    width: 100vw;
+    height: 100vh;
+    background-color: rgb(64, 62, 59);
+}
+
 main {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    width: 100vw;
+    height: 820px;
+    width: 520px;
     flex-direction: column;
     gap: 10px;
+    border-radius: 20px;
+    background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("tools/texture.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: inset 0px 0px 3px 7px rgba(101, 101, 101, 0.663);
+    background-color: rgb(195, 195, 195);
+    
+}
+
+.title {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+}
+
+h1 {
+    font-family: 'Audiowide';
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+}
+
+.mini-display {
+    width: 220px;
+    height: 50px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    padding-right: 5px;
+    border-radius: 10px;
+    background-color: rgb(215, 246, 252);
+    /* Suavizado en iOS para scroll táctil  / Conocimiento de la Web (Repasar luego) */
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+}
+
+.post-action {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    min-width: max-content;
+    height: 50px;
+    font-size: 2rem;
+    font-family: 'digital', sans-serif;
+    white-space: nowrap;
+    text-align: right;
+    padding-right: 8px; 
+    box-shadow: inset 0px 0px 3px 2px rgba(44, 44, 44, 0.695)
 }
 
 .display {
@@ -34,17 +95,18 @@ main {
     -webkit-user-select: none;
     -ms-user-select: none;
     padding-right: 5px;
-    background-color: rgb(147, 147, 147);
-  
+    border-radius: 10px;
+    background-color: rgb(215, 246, 252);
     /* Suavizado en iOS para scroll táctil  / Conocimiento de la Web (Repasar luego) */
     -webkit-overflow-scrolling: touch;
     cursor: grab;
-  }
-  .display.active { cursor: grabbing; }
+}
+
+.display.active { cursor: grabbing; }
   
-  .display::-webkit-scrollbar { display: none; }
+.display::-webkit-scrollbar { display: none; }
   
-  .display p {
+.display p {
     display: flex;
     justify-content: end;
     align-items: center;
@@ -55,31 +117,68 @@ main {
     white-space: nowrap;
     text-align: right;
     padding-right: 8px; 
-  }
+    box-shadow: inset 0px 0px 3px 2px rgba(44, 44, 44, 0.695)
+}
   
 
 .buttons {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     width: 480px;
     height: 600px;
-    background-color: rgb(147, 147, 147);
+    border-radius: 30px;
+    /* background-color: rgb(164, 175, 180); */
 }
 
 .buttons div {
     width: 120px;
     height: 120px;
+    /* border: 1px solid red; */
     display: flex;
+    align-items: center;
     justify-content: center;
-    align-content: center;
-    background-color: aquamarine;
 }
 
 button {
     font-size: 4rem;
     font-weight: bold;
-    width: 120px;
-    height: 120px;
-    border-radius: 10px;
+    width: 110px;
+    height: 110px;
+    border: 0.2px solid rgb(0, 0, 0);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 30px;
+    /* border-bottom-right-radius: 30px; */
+}
+
+button:active {
+    margin-top: 5px;
+    box-shadow: inset 0px 0px 3px 2px rgba(44, 44, 44, 0.695)
+}
+
+button:hover {
+    cursor: pointer;
+}
+
+.numbers {
+    color: aliceblue;
+    background-color: rgb(55, 55, 55);
+    font-weight: 400;
+    box-shadow: inset -5px -5px 3px 2px rgba(0, 0, 0, 0.714)
+}
+
+.operators {
+    color: aliceblue;
+    background-color: coral;
+    box-shadow: inset -5px -5px 3px 2px rgba(44, 44, 44, 0.319)
+}
+
+.acButton, 
+.clearButton,
+.equalButton {
+    color: aliceblue;
+    background-color: rgb(199, 76, 76);
+    box-shadow: inset -5px -5px 3px 2px rgba(44, 44, 44, 0.319)
 }

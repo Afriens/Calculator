@@ -44,6 +44,7 @@ const precedence = (op) => {
 };
 
 const action = document.querySelector(".action");
+const postAction = document.querySelector(".post-action")
 const buttons = document.querySelectorAll(".btn");
 
 let justEvaluated = false; // Para controlar comportamiento de "="
@@ -66,6 +67,7 @@ buttons.forEach((button) => {
 
     // [=]
     } else if (button.classList.contains("equalButton")) {
+      postAction.textContent = expr
       // Convertir × y ÷ 
       let exprInternal = expr.replace(/×/g, "*").replace(/÷/g, "/");
 
@@ -178,51 +180,52 @@ buttons.forEach((button) => {
 
 //Display Drag en Caso de Calculos Grandes
 
-const displayEl = document.querySelector(".display");
+function enableDragScroll(element) {
+  if (!element) {
+    console.error("Elemento no encontrado para drag-scroll");
+    return;
+  }
 
-if (!displayEl) {
-  console.error("No se encontró .display en el DOM");
-} else {
   let isDown = false;
   let startX = 0;
   let scrollLeft = 0;
   let activePointerId = null;
 
-  displayEl.addEventListener("pointerdown", (e) => {
-    // Solo botón principal / evitar clicks con otras herramientas
-    if (e.button && e.button !== 0) return;
+  element.addEventListener("pointerdown", (e) => {
+    if (e.button && e.button !== 0) return; // solo click principal
 
-    displayEl.setPointerCapture(e.pointerId);
+    element.setPointerCapture(e.pointerId);
     activePointerId = e.pointerId;
     isDown = true;
-    displayEl.classList.add("active");
+    element.classList.add("active");
 
-    // Use clientX + getBoundingClientRect para cálculos robustos / Conocimiento de la Web (Repasar)
-    startX = e.clientX - displayEl.getBoundingClientRect().left;
-    scrollLeft = displayEl.scrollLeft;
+    startX = e.clientX - element.getBoundingClientRect().left;
+    scrollLeft = element.scrollLeft;
 
-    // Evitar selección / scroll por defecto 
     e.preventDefault();
   });
 
-  displayEl.addEventListener("pointermove", (e) => {
+  element.addEventListener("pointermove", (e) => {
     if (!isDown || e.pointerId !== activePointerId) return;
     e.preventDefault();
 
-    const x = e.clientX - displayEl.getBoundingClientRect().left;
-    const walk = (x - startX) * 1.5; // Ajusta Velocidad / Conocimiento de la Web (Repasar)
-    displayEl.scrollLeft = scrollLeft - walk;
+    const x = e.clientX - element.getBoundingClientRect().left;
+    const walk = (x - startX) * 1.5; // velocidad ajustable
+    element.scrollLeft = scrollLeft - walk;
   });
 
   const stopDrag = (e) => {
     if (activePointerId !== null && e && e.pointerId && e.pointerId !== activePointerId) return;
     isDown = false;
     activePointerId = null;
-    displayEl.classList.remove("active");
-    try { displayEl.releasePointerCapture(e.pointerId); } catch (err) {}
+    element.classList.remove("active");
+    try { element.releasePointerCapture(e.pointerId); } catch (err) {}
   };
 
-  displayEl.addEventListener("pointerup", stopDrag);
-  displayEl.addEventListener("pointercancel", stopDrag);
-  displayEl.addEventListener("pointerleave", stopDrag); // Opcional
+  element.addEventListener("pointerup", stopDrag);
+  element.addEventListener("pointercancel", stopDrag);
+  element.addEventListener("pointerleave", stopDrag);
 }
+
+enableDragScroll(document.querySelector(".display"));
+enableDragScroll(document.querySelector(".mini-display"));
